@@ -7,6 +7,7 @@ import Books from '../pages/Books.jsx'
 import Cart from '../pages/Cart.jsx'
 import Categories from '../pages/Categories.jsx'
 import Contact from '../pages/Contact.jsx'
+import DesignSystemPage from '../pages/DesignSystemPage.jsx'
 import Home from '../pages/Home.jsx'
 import NotFound from '../pages/NotFound.jsx'
 import Wishlist from '../pages/Wishlist.jsx'
@@ -52,6 +53,10 @@ export const router = createBrowserRouter([
       {
         path: 'contact',
         element: <Contact />,
+      },
+      {
+        path: 'design-system',
+        element: <DesignSystemPage />,
       },
       {
         path: '*',

@@ -1,13 +1,22 @@
+import { cn } from '../../utils/cn'
+import LoadingSpinner from './LoadingSpinner.jsx'
+
 const variants = {
-  primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
-  secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-  ghost: 'hover:bg-muted hover:text-foreground',
+  primary:
+    'bg-primary text-primary-foreground shadow-sm shadow-foreground/10 hover:bg-primary/90',
+  secondary:
+    'bg-secondary text-secondary-foreground shadow-sm shadow-foreground/5 hover:bg-secondary/80',
+  outline:
+    'border border-border bg-background text-foreground shadow-sm hover:bg-muted',
+  ghost: 'text-foreground hover:bg-muted',
+  danger:
+    'bg-danger text-danger-foreground shadow-sm shadow-danger/20 hover:bg-danger/90',
 }
 
 const sizes = {
-  sm: 'h-9 px-3 text-sm',
-  md: 'h-10 px-4',
-  lg: 'h-11 px-6',
+  sm: 'h-9 gap-1.5 px-3 text-sm',
+  md: 'h-10 gap-2 px-4 text-sm',
+  lg: 'h-11 gap-2.5 px-5 text-base',
 }
 
 function Button({
@@ -15,25 +24,35 @@ function Button({
   type = 'button',
   variant = 'primary',
   size = 'md',
-  className = '',
+  isLoading = false,
+  fullWidth = false,
+  className,
+  children,
   ...props
 }) {
   return (
     <Component
-      className={[
-        'inline-flex items-center justify-center rounded-md font-medium transition-colors',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-        'disabled:pointer-events-none disabled:opacity-50',
-        variants[variant],
-        sizes[size],
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-xl font-medium transition-all duration-200",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "disabled:pointer-events-none disabled:opacity-50",
+        "active:scale-[0.98]",
+        variants[variant] ?? variants.primary,
+        sizes[size] ?? sizes.md,
+        fullWidth && "w-full",
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      type={Component === 'button' ? type : undefined}
+      )}
+      aria-busy={isLoading || undefined}
+      type={Component === "button" ? type : undefined}
       {...props}
-    />
-  )
+      disabled={
+        Component === "button" ? isLoading || props.disabled : undefined
+      }
+    >
+      {isLoading ? <LoadingSpinner size="sm" ariaLabel="Loading" /> : null}
+      {children}
+    </Component>
+  );
 }
 
 export default Button
