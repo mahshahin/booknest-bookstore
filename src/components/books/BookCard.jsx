@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Heart, ShoppingBag, Star } from 'lucide-react'
+import { Eye, Heart, ShoppingBag, Star } from 'lucide-react'
 import { Badge, Button, Card } from '../ui'
 
 const cardTransition = {
@@ -49,6 +49,15 @@ function BookCard({ book }) {
             aria-label={`Add ${book.title} to wishlist`}
           >
             <Heart aria-hidden="true" size={18} />
+          </Button>
+
+          <Button
+            className="absolute bottom-3 left-3 h-9 translate-y-2 rounded-full bg-background/85 px-3 opacity-0 shadow-soft backdrop-blur transition-all duration-300 hover:bg-background group-hover:translate-y-0 group-hover:opacity-100"
+            variant="ghost"
+            aria-label={`Quick view ${book.title}`}
+          >
+            <Eye aria-hidden="true" size={16} />
+            Quick View
           </Button>
         </div>
       </div>

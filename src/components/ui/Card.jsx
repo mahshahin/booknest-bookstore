@@ -18,13 +18,13 @@ function Card({
   variant = 'elevated',
   padding = 'md',
   hover = true,
-  className ,
+  className,
   ...props
 }) {
   return (
     <motion.article
       className={cn(
-        'rounded-2xl transition-shadow duration-200',
+        'rounded-2xl transition-all duration-200',
         variants[variant] ?? variants.elevated,
         paddings[padding] ?? paddings.md,
         className,

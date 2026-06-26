@@ -1,19 +1,26 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, BookOpen } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
 import heroImage from '../assets/images/hero.png'
 import BestSellersCarousel from '../components/bestsellers/BestSellersCarousel.jsx'
 import FeaturedBooks from '../components/books/FeaturedBooks.jsx'
 import CategoriesSection from '../components/categories/CategoriesSection.jsx'
+import SEO from '../components/common/SEO.jsx'
 import { Button, Container, Heading, Section } from '../components/ui'
 
 function Home() {
   return (
     <>
+      <SEO
+        title="Premium Online Bookstore"
+        description="Discover curated books, bestselling authors, featured picks, categories, and best sellers at BookNest."
+        path="/"
+      />
       <Section
         spacing="none"
         className="relative isolate min-h-[calc(100dvh-4rem)] overflow-hidden bg-background"
       >
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,var(--color-muted),transparent_32%),linear-gradient(135deg,var(--color-background)_0%,var(--color-surface)_48%,var(--color-muted)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-[var(--gradient-hero)]" />
         <motion.div
           className="absolute left-[6%] top-24 -z-10 h-24 w-24 rounded-[2rem] border border-border bg-surface/70 shadow-lg shadow-foreground/5"
           animate={{ y: [0, 16, 0], rotate: [0, 8, 0] }}
@@ -52,11 +59,11 @@ function Home() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button size="lg">
+              <Button as={NavLink} to="/books" size="lg">
                 Browse books
                 <ArrowRight aria-hidden="true" size={18} />
               </Button>
-              <Button variant="outline" size="lg">
+              <Button as={NavLink} to="/categories" variant="outline" size="lg">
                 Explore categories
               </Button>
             </div>

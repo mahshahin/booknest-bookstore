@@ -63,9 +63,9 @@ function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 transition-all duration-300',
+        'sticky top-0 z-navbar transition-all duration-300',
         isScrolled
-          ? 'border-b border-border/80 bg-background/85 shadow-sm shadow-foreground/5 backdrop-blur-xl'
+          ? 'border-b border-border/80 bg-background/85 shadow-navbar backdrop-blur-xl'
           : 'border-b border-transparent bg-transparent',
       )}
       aria-label="Primary navigation"
@@ -100,13 +100,28 @@ function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-1 md:flex">
-          <Button variant="ghost" size="sm" className="size-10 rounded-full px-0" aria-label="Search">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="size-10 rounded-full px-0"
+            aria-label="Search"
+          >
             <Search aria-hidden="true" size={18} />
           </Button>
-          <Button variant="ghost" size="sm" className="size-10 rounded-full px-0" aria-label="Wishlist">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="size-10 rounded-full px-0"
+            aria-label="Wishlist"
+          >
             <Heart aria-hidden="true" size={18} />
           </Button>
-          <Button variant="ghost" size="sm" className="size-10 rounded-full px-0" aria-label="Cart">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="size-10 rounded-full px-0"
+            aria-label="Cart"
+          >
             <ShoppingBag aria-hidden="true" size={18} />
           </Button>
           <Button
@@ -116,7 +131,11 @@ function Navbar() {
             aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
             onClick={toggleTheme}
           >
-            {isDark ? <Sun aria-hidden="true" size={18} /> : <Moon aria-hidden="true" size={18} />}
+            {isDark ? (
+              <Sun aria-hidden="true" size={18} />
+            ) : (
+              <Moon aria-hidden="true" size={18} />
+            )}
           </Button>
         </div>
 
@@ -128,7 +147,11 @@ function Navbar() {
           aria-label="Toggle mobile menu"
           onClick={() => setIsMenuOpen((value) => !value)}
         >
-          {isMenuOpen ? <X aria-hidden="true" size={18} /> : <Menu aria-hidden="true" size={18} />}
+          {isMenuOpen ? (
+            <X aria-hidden="true" size={18} />
+          ) : (
+            <Menu aria-hidden="true" size={18} />
+          )}
         </Button>
       </Container>
 
@@ -176,7 +199,11 @@ function Navbar() {
                   aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
                   onClick={toggleTheme}
                 >
-                  {isDark ? <Sun aria-hidden="true" size={18} /> : <Moon aria-hidden="true" size={18} />}
+                  {isDark ? (
+                    <Sun aria-hidden="true" size={18} />
+                  ) : (
+                    <Moon aria-hidden="true" size={18} />
+                  )}
                 </Button>
               </div>
             </Container>

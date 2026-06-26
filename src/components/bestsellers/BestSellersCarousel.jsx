@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { bestSellers } from '../../data/bestsellers'
-import { Button, Container, Heading, Section } from '../ui'
+import { Button, Container, Section, SectionHeader } from '../ui'
 import BestSellerCard from './BestSellerCard.jsx'
 
 const autoplayDelay = 4000
@@ -111,17 +111,20 @@ function BestSellersCarousel() {
   return (
     <Section className="overflow-hidden bg-background">
       <Container className="space-y-10">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl space-y-3">
-            <Heading variant="h2">Best Sellers</Heading>
-            <Heading variant="subtitle">The most loved books by our readers.</Heading>
-          </div>
-
-          <Button as={NavLink} to="/books" variant="outline">
-            View All
-            <ArrowRight aria-hidden="true" size={16} />
-          </Button>
-        </div>
+        <SectionHeader
+          title="Best Sellers"
+          subtitle="The most loved books by our readers."
+          action={{
+            as: NavLink,
+            to: '/books',
+            children: (
+              <>
+                View All
+                <ArrowRight aria-hidden="true" size={16} />
+              </>
+            ),
+          }}
+        />
 
         <div
           className="space-y-6"
@@ -129,7 +132,7 @@ function BestSellersCarousel() {
           onMouseLeave={() => setIsPaused(false)}
           onWheel={handleWheel}
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-end gap-3">
             <Button
               className="size-10 rounded-full px-0"
               variant="outline"

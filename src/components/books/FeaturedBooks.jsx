@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { featuredBooks } from '../../data/books'
-import { Button, Card, Container, Heading, Section, Skeleton } from '../ui'
+import { Card, Container, Section, SectionHeader, Skeleton } from '../ui'
 import BookCard from './BookCard.jsx'
 
 const isLoading = false
@@ -37,21 +37,22 @@ function FeaturedBooks() {
   return (
     <Section className="overflow-hidden bg-background">
       <Container className="space-y-10">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl space-y-3">
-            <Heading variant="h2">Featured Books</Heading>
-            <Heading variant="subtitle">
-              Discover handpicked titles from bestselling authors around the world.
-            </Heading>
-          </div>
+        <SectionHeader
+          title="Featured Books"
+          subtitle="Discover handpicked titles from bestselling authors around the world."
+          action={{
+            as: NavLink,
+            to: '/books',
+            children: (
+              <>
+                View All
+                <ArrowRight aria-hidden="true" size={16} />
+              </>
+            ),
+          }}
+        />
 
-          <Button as={NavLink} to="/books" variant="outline">
-            View All
-            <ArrowRight aria-hidden="true" size={16} />
-          </Button>
-        </div>
-
-        <div className="-mx-4 flex snap-x gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {isLoading
             ? Array.from({ length: 4 }).map((_, index) => (
                 <div className="snap-start" key={`featured-book-skeleton-${index}`}>

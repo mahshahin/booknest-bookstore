@@ -11,13 +11,13 @@ function EmptyState({
   return (
     <div
       className={cn(
-        'flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-surface px-6 py-12 text-center',
+        'flex min-h-64 flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-surface px-6 py-12 text-center shadow-soft',
         className,
       )}
       {...props}
     >
       {icon ? (
-        <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+        <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           {icon}
         </div>
       ) : null}
